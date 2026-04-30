@@ -131,15 +131,3 @@ Gradio for the intuitive UI
 
 📧 Contact
 For questions or collaboration, please open an issue on GitHub or contact the authors via the email addresses in the research paper.
-
----
-
-**Instructions to customise before pushing:**
-
-1. Replace `https://github.com/yourusername/RAG-Knowledge-Extraction` with your actual GitHub repo URL (appears twice: in the git clone command and in the Colab badge).
-2. If you want a **Colab badge**, replace the `url` parameter with your notebook's raw GitHub URL once it's uploaded. Example:  
-   `https://colab.research.google.com/github/yourusername/RAG-Knowledge-Extraction/blob/main/Full_Pipeline_v8.ipynb`
-3. (Optional) Add a **LICENSE** file (e.g., MIT) if you haven't already.
-4. Ensure the notebook filename matches exactly: `Full_Pipeline_v8.ipynb` (remove the `(1)`).
-
-This README will make your repository look professional, increase discoverability, and help other researchers reproduce and build upon your work.
