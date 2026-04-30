@@ -1,3 +1,57 @@
+# 🧠 Section-Aware RAG for Structured Knowledge Extraction from Scientific Articles
+
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Gradio](https://img.shields.io/badge/🤗-Gradio-ff69b4)](https://gradio.app/)
+[![arXiv](https://img.shields.io/badge/arXiv-2504.20119v2-red)](https://arxiv.org/abs/2504.20119v2)
+
+> **Automatically extract 10 structured knowledge fields from scientific PDFs using section-aware retrieval and a quantised LLM — no API keys, fully reproducible.**
+
+## 📌 Overview
+
+Manually extracting key information from research papers (title, methodology, datasets, algorithms, results, limitations, future work, contributions, etc.) is time‑consuming and error‑prone. This project presents a **complete, open‑weight, section‑aware Retrieval‑Augmented Generation (RAG) pipeline** that reads a PDF and outputs structured JSON, a knowledge graph, and an evaluation report.
+
+**Key innovations:**
+- **Two‑pass hierarchical section segmentation** – detects evaluation subsections (e.g., “Evaluation of Generator”) inside experimental blocks.
+- **Section‑aware retrieval** – searches only the most relevant sections per field, with a semantic distance threshold fallback to a global index.
+- **Lightweight & reproducible** – uses Qwen2.5‑3B‑Instruct (4‑bit NF4, ~2 GB VRAM) and all‑MiniLM‑L6‑v2 embeddings; no proprietary APIs.
+- **Gradio web interface** – zero‑code interaction for researchers.
+
+---
+
+## 🚀 Features
+
+- ✅ **10 structured fields** extracted per paper  
+  `title`, `domain`, `problem_statement`, `methodology`, `dataset`, `algorithms`, `results`, `limitations`, `future_work`, `key_contributions`
+- ✅ **Section‑aware FAISS retrieval** with global fallback
+- ✅ **Two‑column PDF support** (via column‑order heuristic)
+- ✅ **Knowledge graph** (NetworkX + matplotlib) visualising relationships
+- ✅ **Evaluation metrics** – semantic similarity (cosine) + token‑level P/R/F1
+- ✅ **No‑code UI** – built with Gradio
+- ✅ **Fully open‑weight** – runs in Google Colab or on your own GPU/CPU
+
+---
+
+## 📊 Performance Highlights
+
+| Metric                     | Value |
+|----------------------------|-------|
+| **Avg. Semantic Similarity** | 0.873 ± 0.043 |
+| **Avg. Token F1**            | 0.815 ± 0.061 |
+| **Improvement from flat RAG** | +0.142 (p < 0.001) |
+| **Processing time per paper** | ~2 min (GPU) / 3‑5 min (CPU) |
+| **Manual review time saved**  | 60‑70% |
+
+*Results averaged over 20 papers from NLP, computer vision, and materials science.*
+
+---
+
+## 🗂️ Repository Contents
+
+├── Full_Pipeline_v8.ipynb # Complete pipeline code (ready to run in Colab)
+├── Major_Project_Research_Paper.pdf # Full research paper describing the method
+├── Project58_Major_Project_Report.docx # Detailed project report
+└── README.md # This file
 
 > **Note:** The pipeline downloads models from HuggingFace at runtime. No datasets or model weights are stored in this repository.
 
